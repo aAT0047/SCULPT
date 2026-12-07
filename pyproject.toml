@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sculpt-spatial"
+version = "1.0.0"
+description = "SCULPT: Spatial Clonal Unmixing via Likelihood- and Phylogeny-guided Territories"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "SCULPT Authors", email = "156995510+aAT0047@users.noreply.github.com"}
+]
+keywords = [
+  "spatial-transcriptomics",
+  "spatial-genomics",
+  "tumor-evolution",
+  "clonal-deconvolution",
+  "phylogenetics",
+  "variational-inference",
+  "conformal-prediction"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "torch>=2.1",
+  "pandas>=2.0",
+  "matplotlib>=3.7",
+  "openpyxl>=3.1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4"
+]
+
+[project.urls]
+Homepage = "https://github.com/aAT0047/SCULPT"
+Repository = "https://github.com/aAT0047/SCULPT"
+Issues = "https://github.com/aAT0047/SCULPT/issues"
+
+[project.scripts]
+sculpt = "sculpt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sculpt*"]

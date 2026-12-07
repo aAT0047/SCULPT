@@ -1,0 +1,21 @@
+# Python bytecode & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.coverage
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Temporary outputs from demo / local runs
+demo/outputs/
+outputs/
+*.tmp

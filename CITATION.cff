@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use SCULPT in your research, please cite our manuscript and software repository."
+title: "SCULPT: Closed-loop spatial clonal unmixing across heterogeneous tumor tissues"
+type: software
+version: 1.0.0
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/aAT0047/SCULPT"
+url: "https://github.com/aAT0047/SCULPT"
+authors:
+  - name: "SCULPT Authors"
+keywords:
+  - spatial transcriptomics
+  - spatial genomics
+  - tumor clonal evolution
+  - phylogenetic deconvolution
+  - variational inference
+  - conformal prediction
