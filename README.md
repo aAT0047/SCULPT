@@ -85,7 +85,7 @@ SCULPT ranks **#1 across all 10 evaluation metrics** and **every scenario `S0–
 Although trained exclusively on synthetic sections of $N \le 400$ spots, frozen SCULPT generalizes **zero-shot** to whole-puck **18,288-bead 10-μm Slide-seq human colon cancer** (*Nature* 2022; `45.7×` training scale) and **13,311-spot five-section human prostate Visium** (*Nature* 2022; `33.3×` training scale, $C = 6$ clones). At whole-slide scale, open-loop single-pass inference remains trapped at $\boldsymbol{\omega}^{(0)} = [0.5, 0.5]$ and swaps subclonal branches across macroscopic tissue territories, whereas closed-loop SCULPT converges to $\omega_{\text{true}} = 1.000$ and cuts MAE by **`19.9%–24.4%`** over single-pass (`39.5%–45.9%` over `DNA_weighted_MAP`).
 
 <p align="center">
-  <img src="assets/ed_fig1_18k_templates.png" alt="Zero-Shot Generalization on 18,288 Slide-seq Beads and 13,311 Five-Section Visium Spots" width="97%">
+  <img src="assets/ed_fig6_18k_templates.png" alt="Zero-Shot Generalization on 18,288 Slide-seq Beads and 13,311 Five-Section Visium Spots" width="97%">
 </p>
 
 ---

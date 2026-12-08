@@ -14,7 +14,6 @@ import csv
 import json
 import shutil
 import sys
-import os
 from pathlib import Path
 
 import matplotlib
@@ -33,12 +32,12 @@ from scipy.spatial import cKDTree
 from scipy.spatial.distance import pdist
 from scipy.stats import pearsonr, spearmanr, wilcoxon
 
-W_DIR = Path(os.environ.get('SCULPT_WORKSPACE', '.'))
+W_DIR = Path('/root/WANGTIANCI')
 ROOT = W_DIR / 'EvoLoop'
-U46 = Path('${SCULPT_DATA_HUB:-./benchmark_data}/universal_v46_20261122')
-V47 = Path('${SCULPT_DATA_HUB:-./benchmark_data}/v47_conv_ablation_20261126')
-B80 = Path('${SCULPT_DATA_HUB:-./benchmark_data}/v45_B_comparison80_20261121')
-NCS = Path('${SCULPT_DATA_HUB:-./benchmark_data}/sculpt_ncs_20261206')
+U46 = Path('/mnt/evoloop_data/EvoLoop/universal_v46_20261122')
+V47 = Path('/mnt/evoloop_data/EvoLoop/v47_conv_ablation_20261126')
+B80 = Path('/mnt/evoloop_data/EvoLoop/v45_B_comparison80_20261121')
+NCS = Path('/mnt/evoloop_data/EvoLoop/sculpt_ncs_20261206')
 RB = U46 / 'real_benchmark_20261122'
 PROSTATE_BASELINES = ROOT / 'outputs/full_evoloop_benchmark/baselines'
 CSCC_DIR = ROOT / 'data/processed/real_cohorts/cscc_ji2020'
@@ -110,6 +109,10 @@ plt.rcParams.update({
     'ps.fonttype': 42,
     'svg.fonttype': 'none',
 })
+
+from nature_typography import install_nature_style, nature_facet_label
+install_nature_style(strip_quant_titles=True)
+add_facet_header = nature_facet_label
 
 
 def save_ncs_fig(fig: plt.Figure, stem: str) -> None:

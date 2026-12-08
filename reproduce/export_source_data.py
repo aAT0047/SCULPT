@@ -7,16 +7,15 @@ from __future__ import annotations
 
 import json
 import sys
-import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-W_DIR = Path(os.environ.get('SCULPT_WORKSPACE', '.'))
-V47 = Path('${SCULPT_DATA_HUB:-./benchmark_data}/v47_conv_ablation_20261126')
-NCS = Path('${SCULPT_DATA_HUB:-./benchmark_data}/sculpt_ncs_20261206')
-U46 = Path('${SCULPT_DATA_HUB:-./benchmark_data}/universal_v46_20261122')
+W_DIR = Path('/root/WANGTIANCI')
+V47 = Path('/mnt/evoloop_data/EvoLoop/v47_conv_ablation_20261126')
+NCS = Path('/mnt/evoloop_data/EvoLoop/sculpt_ncs_20261206')
+U46 = Path('/mnt/evoloop_data/EvoLoop/universal_v46_20261122')
 ROOT = W_DIR / 'EvoLoop'
 OUT_SD = W_DIR / 'paper_figures/source_data'
 OUT_SD.mkdir(parents=True, exist_ok=True)
@@ -50,11 +49,17 @@ def main() -> None:
 
     # --- Fig. 1 Source Data ---
     wb17 = np.load(NCS / 'e3_introspection/whitebox_patient_910017.npz')
+    wbc = np.load(NCS / 'e3_introspection/whitebox_cscc_P4_rep1.npz')
     tvd_bins = e3['spatial_boundary_edge_cutting']['by_true_tvd_bin']
     write_workbook(OUT_SD / 'Source_Data_Fig_1.xlsx', {
-        'Panel_d_Spot_Fisher_r_s': pd.DataFrame({
-            'x': wb17['coords'][:, 0], 'y': wb17['coords'][:, 1],
-            'fisher_reliability_rs': wb17['reliability'], 'spot_mae': wb17['spot_mae'], 'somatic_reads': wb17['spot_reads'],
+        'Panel_d_cSCC_Spot_Fisher_r_s': pd.DataFrame({
+            'x': wbc['coords'][:, 0], 'y': wbc['coords'][:, 1],
+            'fisher_observability_rs': wbc['reliability'],
+        }),
+        'Panel_b_cSCC_Tree_Trajectory': pd.DataFrame({
+            'round': np.arange(1, len(wbc['omega_tree0_trajectory']) + 1),
+            'omega_bifurcating': 1.0 - wbc['omega_tree0_trajectory'],
+            'omega_linear': wbc['omega_tree0_trajectory'],
         }),
         'Panel_d_Decile_Calibration': pd.DataFrame(e3['fisher_reliability_calibration']['deciles']),
         'Panel_e_Edge_TVD_Bins': pd.DataFrame([
@@ -141,43 +146,51 @@ def main() -> None:
             sheets[f'SCULPT_{sec}'] = df_s
         write_workbook(OUT_SD / f'Source_Data_Fig_{fig_i}.xlsx', sheets)
 
-    # --- Extended Data Figs. 1–8 Source Data ---
-    col_s = e2['slideseq_colon_18288']
-    ed1_colon = pd.DataFrame([
-        dict(depth_regime=rg, method=mk, **mv)
-        for rg in ('low', 'mid', 'high') for mk, mv in col_s[rg]['methods'].items()
-    ])
-    ed1_pros5 = pd.DataFrame([
-        dict(section=sn, **sv) for sn, sv in e2['visium_prostate_5sec_13311']['per_section'].items()
-    ])
+    # --- Extended Data Figs. 1–8 Source Data (strictly sequential matching manuscript) ---
+    # ED Fig. 1: Adaptive convergence & cSCC tree trajectory
     write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_1.xlsx', {
-        'Colon_18288_SlideSeq': ed1_colon, 'Prostate_13311_5Section': ed1_pros5,
-    })
-    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_2.xlsx', {
         'cSCC_Tree_Trajectory': pd.DataFrame({
             'round': np.arange(1, len(e3['per_round_convergence']['cscc_P4_rep1_omega_trajectory']) + 1),
             'omega_linear': e3['per_round_convergence']['cscc_P4_rep1_omega_trajectory'],
             'omega_bifurcating': 1.0 - np.array(e3['per_round_convergence']['cscc_P4_rep1_omega_trajectory']),
         }),
     })
-    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_3.xlsx', {'B80_Scenario_MAE': pd.DataFrame(scen_rows)})
-    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_4.xlsx', {
-        'Cross_Cohort_NLL': pd.DataFrame([
-            dict(cohort=ck, method=mk.replace('EvoLoop_v47', 'SCULPT'), **mv)
-            for ck in ('cscc', 'prostate', 'breast') for mk, mv in RS[ck].items()
-        ])
-    })
-    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_5.xlsx', {'Ablations_B80_BT160': pd.DataFrame(abl_rows)})
-    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_6.xlsx', {'Conformal_Seeds': pd.DataFrame(cal_rows)})
+    # ED Fig. 2: White-box S5 & cSCC introspection
     wb33 = np.load(NCS / 'e3_introspection/whitebox_patient_910033.npz')
-    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_7.xlsx', {
+    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_2.xlsx', {
         'S5_patient_910033': pd.DataFrame({
             'x': wb33['coords'][:, 0], 'y': wb33['coords'][:, 1], 'fisher_rs': wb33['reliability'], 'spot_mae': wb33['spot_mae'],
         })
     })
-    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_8.xlsx', {
+    # ED Fig. 3: B80 per-scenario MAE & S5
+    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_3.xlsx', {'B80_Scenario_MAE': pd.DataFrame(scen_rows)})
+    # ED Fig. 4: Split-conformal U1 calibration & seeds
+    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_4.xlsx', {'Conformal_Seeds': pd.DataFrame(cal_rows)})
+    # ED Fig. 5: Empirical runtime & memory scaling
+    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_5.xlsx', {
         'Scaling_Grid': pd.DataFrame(e1['grid']),
         'B80_SingleCore_WallClock': pd.DataFrame([dict(method=k, **v) for k, v in e1['b80_audited_30k_wall_seconds'].items()]),
+    })
+    # ED Fig. 6: High-throughput 18k Slide-seq & 13k Visium templates
+    col_s = e2['slideseq_colon_18288']
+    ed6_colon = pd.DataFrame([
+        dict(depth_regime=rg, method=mk, **mv)
+        for rg in ('low', 'mid', 'high') for mk, mv in col_s[rg]['methods'].items()
+    ])
+    ed6_pros5 = pd.DataFrame([
+        dict(section=sn, **sv) for sn, sv in e2['visium_prostate_5sec_13311']['per_section'].items()
+    ])
+    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_6.xlsx', {
+        'Colon_18288_SlideSeq': ed6_colon, 'Prostate_13311_5Section': ed6_pros5,
+    })
+    # ED Fig. 7: Retrained vs frozen ablations & Route-A stress
+    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_7.xlsx', {'Ablations_B80_BT160': pd.DataFrame(abl_rows)})
+    # ED Fig. 8: Replicate clinical sections & 33-split NLL
+    write_workbook(OUT_SD / 'Source_Data_Extended_Data_Fig_8.xlsx', {
+        'Cross_Cohort_NLL': pd.DataFrame([
+            dict(cohort=ck, method=mk.replace('EvoLoop_v47', 'SCULPT'), **mv)
+            for ck in ('cscc', 'prostate', 'breast') for mk, mv in RS[ck].items()
+        ])
     })
     print('[ALL 14 SOURCE DATA WORKBOOKS EXPORTED SUCCESSFULLY]', flush=True)
 

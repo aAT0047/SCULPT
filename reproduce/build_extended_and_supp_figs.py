@@ -14,7 +14,6 @@ import csv
 import json
 import shutil
 import sys
-import os
 from pathlib import Path
 
 import matplotlib
@@ -29,12 +28,12 @@ from scipy.optimize import linear_sum_assignment
 from scipy.spatial import cKDTree
 from scipy.stats import pearsonr, spearmanr
 
-W_DIR = Path(os.environ.get('SCULPT_WORKSPACE', '.'))
+W_DIR = Path('/root/WANGTIANCI')
 ROOT = W_DIR / 'EvoLoop'
-V47 = Path('${SCULPT_DATA_HUB:-./benchmark_data}/v47_conv_ablation_20261126')
-U46 = Path('${SCULPT_DATA_HUB:-./benchmark_data}/universal_v46_20261122')
-B80 = Path('${SCULPT_DATA_HUB:-./benchmark_data}/v45_B_comparison80_20261121')
-NCS = Path('${SCULPT_DATA_HUB:-./benchmark_data}/sculpt_ncs_20261206')
+V47 = Path('/mnt/evoloop_data/EvoLoop/v47_conv_ablation_20261126')
+U46 = Path('/mnt/evoloop_data/EvoLoop/universal_v46_20261122')
+B80 = Path('/mnt/evoloop_data/EvoLoop/v45_B_comparison80_20261121')
+NCS = Path('/mnt/evoloop_data/EvoLoop/sculpt_ncs_20261206')
 CSCC_DIR = ROOT / 'data/processed/real_cohorts/cscc_ji2020'
 
 OUT_ED = W_DIR / 'paper_figures/ncs_extended'
@@ -89,6 +88,10 @@ plt.rcParams.update({
     'savefig.dpi': 300,
     'pdf.fonttype': 42,
 })
+
+from nature_typography import install_nature_style, nature_facet_label
+install_nature_style(strip_quant_titles=True)
+add_facet_header = nature_facet_label
 
 ROSE = HERO_COL
 BLUSH = HERO_SOFT
@@ -218,7 +221,7 @@ def build_ed1_high_throughput(ncs: dict) -> None:
 
     fig.suptitle('Extended Data Fig. 1 | Zero-shot 33–46× scale-up generalization to 18,288 Slide-seq beads and 13,311 5-section Visium spots',
                  fontsize=10.8, fontweight='bold', y=0.975, color=INK)
-    save_ed(fig, 1, 'high_throughput_18k_templates')
+    save_ed(fig, 6, 'high_throughput_18k_templates')
 
 
 def build_ed2_convergence(master: dict, ncs: dict) -> None:
@@ -290,7 +293,7 @@ def build_ed2_convergence(master: dict, ncs: dict) -> None:
 
     fig.suptitle('Extended Data Fig. 2 | Adaptive equilibrium stopping dynamics and iterative phylogenetic disambiguation',
                  fontsize=10.6, fontweight='bold', y=0.97, color=INK)
-    save_ed(fig, 2, 'adaptive_convergence_dynamics')
+    save_ed(fig, 1, 'adaptive_convergence_dynamics')
 
 
 def build_ed3_scenarios_and_s5(master: dict) -> None:
@@ -514,7 +517,7 @@ def build_ed4_additional_clinical(master: dict) -> None:
 
     fig.suptitle('Extended Data Fig. 4 | Replicate cSCC histology registration, Prostate P1.2/P2.4 niches & 33-split clinical NLL',
                  fontsize=10.5, fontweight='bold', y=0.975, color=INK)
-    save_ed(fig, 4, 'clinical_replicate_sections')
+    save_ed(fig, 8, 'clinical_replicate_sections')
 
 
 def build_ed5_ablation_and_stress(master: dict) -> None:
@@ -601,7 +604,7 @@ def build_ed5_ablation_and_stress(master: dict) -> None:
 
     fig.suptitle('Extended Data Fig. 5 | Retrained vs frozen component ablation concordance and out-of-distribution stress evaluation',
                  fontsize=10.5, fontweight='bold', y=0.97, color=INK)
-    save_ed(fig, 5, 'ablation_consistency_and_stress')
+    save_ed(fig, 7, 'ablation_consistency_and_stress')
 
 
 def build_ed6_conformal_pareto(master: dict, ncs: dict) -> None:
@@ -681,7 +684,7 @@ def build_ed6_conformal_pareto(master: dict, ncs: dict) -> None:
 
     fig.suptitle('Extended Data Fig. 6 | Split-conformal U1 coverage–width frontier, seed reproducibility & depth-adaptive uncertainty',
                  fontsize=10.5, fontweight='bold', y=0.97, color=INK)
-    save_ed(fig, 6, 'conformal_calibration_pareto')
+    save_ed(fig, 4, 'conformal_calibration_pareto')
 
 
 def build_ed7_whitebox_tissues() -> None:
@@ -757,7 +760,7 @@ def build_ed7_whitebox_tissues() -> None:
 
     fig.suptitle('Extended Data Fig. 7 | White-box spatial introspection of Fisher reliability and graph edge modulation on S5 and human cSCC',
                  fontsize=10.5, fontweight='bold', y=0.975, color=INK)
-    save_ed(fig, 7, 'whitebox_s5_and_cscc')
+    save_ed(fig, 2, 'whitebox_s5_and_cscc')
 
 
 def build_ed8_scaling_memory(ncs: dict) -> None:
@@ -813,7 +816,7 @@ def build_ed8_scaling_memory(ncs: dict) -> None:
 
     fig.suptitle('Extended Data Fig. 8 | Empirical CPU/NPU runtime scaling, linear memory footprint & audited B80 single-core latency',
                  fontsize=10.5, fontweight='bold', y=0.97, color=INK)
-    save_ed(fig, 8, 'runtime_and_memory_scaling')
+    save_ed(fig, 5, 'runtime_and_memory_scaling')
 
 
 # =============================================================================
@@ -853,7 +856,7 @@ def build_all_supp_figs(master: dict, ncs: dict) -> None:
     ax2_r.set_ylabel('Single-thread runtime (s)', color=SAGE)
     ax2.set_title('b  Convergence passes & latency across k', loc='left', pad=6); ax2.grid(alpha=0.22, color='#CBD5E1')
     fig.suptitle('Supplementary Fig. 1 | Sensitivity of frozen SCULPT to spatial k-NN neighborhood degree k on B80 (n = 80)', fontsize=10.2, fontweight='bold', y=0.97)
-    save_supp(fig, 1, 'knn_sensitivity')
+    save_supp(fig, 3, 'knn_sensitivity')
 
     # --- Supplementary Fig. 2: Stopping tolerance Pareto ---
     fig = plt.figure(figsize=(11.2, 4.0))
@@ -879,7 +882,7 @@ def build_all_supp_figs(master: dict, ncs: dict) -> None:
     ax2.set_ylim(0.112, 0.122); ax2.set_xlabel('Mean single-core runtime per patient (s)'); ax2.set_ylabel('B80 Clone MAE (↓)')
     ax2.set_title('b  Runtime–accuracy Pareto across stopping tolerances', loc='left', pad=6); ax2.grid(alpha=0.22, color='#CBD5E1')
     fig.suptitle('Supplementary Fig. 2 | Equilibrium stopping tolerance sensitivity and speed–accuracy trade-off on B80', fontsize=10.2, fontweight='bold', y=0.97)
-    save_supp(fig, 2, 'stopping_tolerance_pareto')
+    save_supp(fig, 4, 'stopping_tolerance_pareto')
 
     # --- Supplementary Fig. 3: Adversarial candidate-tree prior skew recovery ---
     fig = plt.figure(figsize=(11.8, 4.1))
@@ -911,7 +914,7 @@ def build_all_supp_figs(master: dict, ncs: dict) -> None:
     ax2.set_title('b  Human cSCC recovery from 90%-wrong linear prior', loc='left', pad=6)
     ax2.legend(loc='lower right', frameon=True, facecolor='white', edgecolor=FRAME_EC); ax2.grid(alpha=0.22, color='#CBD5E1')
     fig.suptitle('Supplementary Fig. 3 | Recovery of true clonal phylogeny under adversarial upstream bulk tree priors', fontsize=10.2, fontweight='bold', y=0.97)
-    save_supp(fig, 3, 'adversarial_tree_prior_recovery')
+    save_supp(fig, 5, 'adversarial_tree_prior_recovery')
 
     # --- Supplementary Fig. 4: Bulk frequency corruption & Beta-Binomial overdispersion mismatch ---
     fig = plt.figure(figsize=(11.8, 4.1))
@@ -942,7 +945,7 @@ def build_all_supp_figs(master: dict, ncs: dict) -> None:
     ax2.set_ylabel('B80 Clone MAE (↓, 95% CI)')
     ax2.set_title('b  50× overdispersion misspecification stability', loc='left', pad=6); ax2.grid(axis='y', alpha=0.22, color='#CBD5E1')
     fig.suptitle('Supplementary Fig. 4 | Robustness to upstream bulk clonal frequency corruption and allele count overdispersion mismatch', fontsize=10.2, fontweight='bold', y=0.97)
-    save_supp(fig, 4, 'prior_noise_and_overdispersion')
+    save_supp(fig, 6, 'prior_noise_and_overdispersion')
 
     # --- Supplementary Fig. 5: Architectural progression across formulation milestones ---
     fig = plt.figure(figsize=(10.6, 4.2))
@@ -967,7 +970,7 @@ def build_all_supp_figs(master: dict, ncs: dict) -> None:
     ax.set_ylim(0, 0.235); ax.set_ylabel('B80 Clone MAE (↓)')
     ax.set_title('Progressive error reduction across SCULPT architectural design milestones on B80', loc='left', pad=8)
     ax.legend(loc='upper right', frameon=True, facecolor='white', edgecolor=FRAME_EC); ax.grid(axis='y', alpha=0.22, color='#CBD5E1')
-    save_supp(fig, 5, 'architectural_progression')
+    save_supp(fig, 2, 'architectural_progression')
 
     # --- Supplementary Fig. 6: Fine-grained B80 sub-estimand error & rare-clone AP ---
     fig = plt.figure(figsize=(11.8, 4.3))
@@ -990,7 +993,7 @@ def build_all_supp_figs(master: dict, ncs: dict) -> None:
     ax2.set_xticks(xa); ax2.set_xticklabels([l for _, l in ap_m], fontweight='bold'); ax2.set_ylabel('Average precision (↑)')
     ax2.set_title('b  Rare subclone detection precision on B80', loc='left', pad=6); ax2.grid(axis='y', alpha=0.22, color='#CBD5E1')
     fig.suptitle('Supplementary Fig. 6 | Fine-grained B80 sub-estimand error decomposition and rare subclone precision', fontsize=10.2, fontweight='bold', y=0.97)
-    save_supp(fig, 6, 'b80_subestimands_and_rare_ap')
+    save_supp(fig, 1, 'b80_subestimands_and_rare_ap')
 
     # --- Supplementary Fig. 7: Per-cohort biophysical ASE held-out residual distributions ---
     ase_pts = np.load(NCS / 'e3_introspection/ase_locus_calibration_points.npz')
